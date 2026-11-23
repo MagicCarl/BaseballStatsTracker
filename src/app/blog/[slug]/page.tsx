@@ -25,7 +25,9 @@ export async function generateMetadata({
   const image = article.image ?? "/og-image.png";
 
   return {
-    title: article.title,
+    // Google cuts titles near 60 characters; skip the " | Baseball Stats Tracker"
+    // suffix when the article title is already long.
+    title: article.title.length > 35 ? { absolute: article.title } : article.title,
     description: article.excerpt,
     alternates: { canonical: url },
     openGraph: {

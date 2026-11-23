@@ -7,9 +7,9 @@ const PUBLISHED = "2026-07-06";
 const MODIFIED = "2026-07-06";
 
 export const metadata: Metadata = {
-  title: "How to Keep Score in Softball: The Ultimate Scoring Guide",
+  title: { absolute: "How to Keep Score in Softball: The Ultimate Guide" },
   description:
-    "Learn how to keep score in softball step by step — the scorebook grid, every symbol, what's different from baseball, and the easier way to score live from your phone.",
+    "How to keep score in softball step by step: the scorebook grid, every symbol, what's different from baseball, and how to score live from your phone.",
   keywords: [
     "how to keep score in softball",
     "softball scorekeeping for beginners",

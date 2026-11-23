@@ -7,9 +7,9 @@ const PUBLISHED = "2026-06-29";
 const MODIFIED = "2026-06-29";
 
 export const metadata: Metadata = {
-  title: "Best Baseball Stats Apps in 2026: Top 5 Compared",
+  title: { absolute: "Best Baseball Stats Apps in 2026: Top 5 Compared" },
   description:
-    "The best baseball stats apps in 2026 for youth, travel, and high school teams. We compare live scoring, spray charts, pricing, and subscriptions — including a $39 one-time option built by a baseball dad.",
+    "The best baseball stats apps of 2026 for youth, travel and high school teams: live scoring, spray charts, pricing and a $39 one-time option, compared.",
   alternates: {
     canonical: URL,
   },

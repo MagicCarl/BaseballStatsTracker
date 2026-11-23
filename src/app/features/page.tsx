@@ -4,9 +4,9 @@ import Footer from "@/components/layout/Footer";
 import { getTranslations } from "next-intl/server";
 
 export const metadata: Metadata = {
-  title: "Features - Baseball & Softball Stats App for Youth Teams",
+  title: { absolute: "Youth Baseball & Softball Stats App Features" },
   description:
-    "Live game scoring, automatic batting stats (AVG, OBP, SLG, OPS), pitch tracking, spray charts, box scores, and opponent tracking. The best baseball and softball stats app for Little League, travel ball, and high school teams.",
+    "Live scoring, automatic batting stats (AVG, OBP, SLG, OPS), pitch tracking, spray charts and box scores for Little League, travel and high school teams.",
   keywords: [
     "baseball stats app features",
     "softball stats app features",

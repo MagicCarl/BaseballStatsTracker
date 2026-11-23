@@ -7,7 +7,7 @@ const PUBLISHED = "2026-07-01";
 const MODIFIED = "2026-07-01";
 
 export const metadata: Metadata = {
-  title: "Baseball Stats Explained: AVG, OBP, SLG & OPS",
+  title: { absolute: "Baseball Stats Explained: AVG, OBP, SLG & OPS" },
   description:
     "AVG, OBP, SLG, OPS — what each baseball stat means, how it's calculated, and what counts as good, explained in plain English for parents and new coaches.",
   keywords: [

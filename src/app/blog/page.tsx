@@ -7,7 +7,7 @@ const SITE = "https://www.baseballstatstracker.com";
 const URL = `${SITE}/blog`;
 
 export const metadata: Metadata = {
-  title: "Blog — Youth Baseball & Softball Scorekeeping",
+  title: { absolute: "Youth Baseball & Softball Scorekeeping Blog" },
   description:
     "Articles on scorekeeping, stats, and picking the right app for youth baseball and softball teams — from the team behind Baseball Stats Tracker.",
   alternates: { canonical: URL },

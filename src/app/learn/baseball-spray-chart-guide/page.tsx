@@ -7,7 +7,7 @@ const PUBLISHED = "2026-07-01";
 const MODIFIED = "2026-07-01";
 
 export const metadata: Metadata = {
-  title: "How to Read a Baseball Spray Chart (Coaching Guide)",
+  title: { absolute: "How to Read a Baseball Spray Chart (Coaching Guide)" },
   description:
     "What a baseball spray chart shows, how to read hit locations and color coding, and how youth coaches use them to set the lineup and position the defense.",
   keywords: [

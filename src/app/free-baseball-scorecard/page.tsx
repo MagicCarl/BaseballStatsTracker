@@ -6,7 +6,7 @@ import Footer from "@/components/layout/Footer";
 const URL = "https://www.baseballstatstracker.com/free-baseball-scorecard";
 
 export const metadata: Metadata = {
-  title: "Free Printable Baseball Scorecard (PDF) | Baseball Stats Tracker",
+  title: { absolute: "Free Printable Baseball Scorecard (PDF)" },
   description:
     "Download a free printable baseball & softball scorecard PDF — 10 player rows, 9 innings, pitch-count boxes, and a full symbol key. No email required.",
   keywords: [

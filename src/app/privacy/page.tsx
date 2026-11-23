@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 import { getTranslations } from "next-intl/server";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Baseball Stats Tracker",
+  title: "Privacy Policy",
   description:
     "Privacy policy for BaseballStatsTracker.com — the baseball and softball stats tracker app for youth, Little League, and travel ball teams.",
   alternates: {

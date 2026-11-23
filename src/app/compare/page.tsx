@@ -6,9 +6,9 @@ const URL = "https://www.baseballstatstracker.com/compare";
 const MODIFIED = "2026-07-01";
 
 export const metadata: Metadata = {
-  title: "Baseball Stats App Comparison: GameChanger, iScore & More",
+  title: { absolute: "Baseball Stats App Comparison: GameChanger, iScore & More" },
   description:
-    "Compare the top youth baseball & softball stats apps side by side — GameChanger, iScore, paper scorebooks, spreadsheets, and the $39 one-time Baseball Stats Tracker. Pricing, live scoring, spray charts, and sync compared.",
+    "GameChanger, iScore, paper scorebooks, spreadsheets and the $39 one-time Baseball Stats Tracker compared: pricing, live scoring, spray charts and sync.",
   keywords: [
     "baseball stats app comparison",
     "GameChanger vs iScore",

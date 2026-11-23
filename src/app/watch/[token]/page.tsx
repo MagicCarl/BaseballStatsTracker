@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import WatchClient from "./WatchClient";
 
 export const metadata: Metadata = {
-  title: "Live Game | Baseball Stats Tracker",
+  title: "Live Game",
   description: "Follow this baseball game live — score, box score, and play-by-play.",
   robots: { index: false },
 };

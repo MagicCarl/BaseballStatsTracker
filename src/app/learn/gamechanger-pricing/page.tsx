@@ -7,9 +7,9 @@ const PUBLISHED = "2026-07-01";
 const MODIFIED = "2026-10-16";
 
 export const metadata: Metadata = {
-  title: "GameChanger Pricing in 2026: What It Actually Costs",
+  title: { absolute: "GameChanger Pricing in 2026: What It Actually Costs" },
   description:
-    "A plain-English breakdown of GameChanger's pricing in 2026 — what's free, what's paid, who gets billed, and how the yearly cost compares to a $39 one-time app.",
+    "GameChanger's 2026 pricing in plain English: what's free, what's paid, who gets billed, and how the yearly cost compares to a $39 one-time app.",
   keywords: [
     "GameChanger pricing",
     "GameChanger cost",

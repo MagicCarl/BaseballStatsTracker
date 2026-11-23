@@ -7,9 +7,9 @@ const PUBLISHED = "2026-07-06";
 const MODIFIED = "2026-07-06";
 
 export const metadata: Metadata = {
-  title: "GameChanger vs Baseball Stats Tracker: The True Lifetime Math",
+  title: { absolute: "GameChanger vs Baseball Stats Tracker: Lifetime Cost" },
   description:
-    "GameChanger vs Baseball Stats Tracker compared honestly — features, what each is best at, and what a youth-sports career actually costs on a subscription vs $39 once.",
+    "GameChanger vs Baseball Stats Tracker, compared honestly: features, what each does best, and what years of subscriptions cost next to $39 once.",
   keywords: [
     "GameChanger vs Baseball Stats Tracker",
     "GameChanger alternative",

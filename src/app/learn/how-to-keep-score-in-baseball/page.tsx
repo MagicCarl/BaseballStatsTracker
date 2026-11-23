@@ -7,7 +7,7 @@ const PUBLISHED = "2026-07-01";
 const MODIFIED = "2026-07-01";
 
 export const metadata: Metadata = {
-  title: "How to Keep Score in Baseball: A Beginner's Guide",
+  title: { absolute: "How to Keep Score in Baseball: A Beginner's Guide" },
   description:
     "Learn how to keep score in baseball step by step — the scorebook grid, every symbol, and the easier way to do it live from your phone. A parent-friendly guide.",
   keywords: [

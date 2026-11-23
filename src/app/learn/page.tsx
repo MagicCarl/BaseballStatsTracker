@@ -5,7 +5,7 @@ import Footer from "@/components/layout/Footer";
 const URL = "https://www.baseballstatstracker.com/learn";
 
 export const metadata: Metadata = {
-  title: "Baseball Guides for Parents & Coaches | Baseball Stats Tracker",
+  title: "Youth Baseball Guides",
   description:
     "Plain-English guides on baseball stats, scorekeeping, spray charts, and stats apps — written for youth and travel ball parents and coaches.",
   alternates: { canonical: URL },

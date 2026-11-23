@@ -5,9 +5,9 @@ import Footer from "@/components/layout/Footer";
 const URL = "https://www.baseballstatstracker.com/faq";
 
 export const metadata: Metadata = {
-  title: "FAQ — Baseball Stats Tracker: Pricing, Live Sharing, Stats & Devices",
+  title: { absolute: "Baseball Stats Tracker FAQ: Pricing, Sharing & Devices" },
   description:
-    "Every question answered before you buy: the one-time $39 price, the free first game, sharing live games with family (no account needed), pitch tracking, stat formulas, softball support, and what happens to your data.",
+    "Answers before you buy: the one-time $39 price, the free first game, live sharing with family, pitch tracking, stat formulas, softball and your data.",
   keywords: [
     "baseball stats tracker faq",
     "baseball stats app questions",

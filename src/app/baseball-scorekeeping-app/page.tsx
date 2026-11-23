@@ -6,7 +6,7 @@ import KeywordPage, { PageSection, proseLink } from "@/components/KeywordPage";
 const URL = "https://www.baseballstatstracker.com/baseball-scorekeeping-app";
 
 export const metadata: Metadata = {
-  title: "Baseball Scorekeeping App for Youth Teams",
+  title: { absolute: "Baseball Scorekeeping App for Youth Teams" },
   description:
     "Keep score from your phone and let the app do the math. Box scores, batting stats and spray charts build as you tap. First game free, then $39 once.",
   keywords: [
