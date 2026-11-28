@@ -254,6 +254,7 @@ function RelatedLinks() {
       <Link href="/learn/gamechanger-pricing" className="hover:underline">→ GameChanger pricing breakdown</Link>
       <Link href="/learn/gamechanger-alternatives" className="hover:underline">→ All GameChanger alternatives</Link>
       <Link href="/compare" className="hover:underline">→ Full app comparison</Link>
+      <Link href="/learn/iscore-vs-baseball-stats-tracker" className="hover:underline">→ iScore vs Baseball Stats Tracker</Link>
     </div>
   );
 }

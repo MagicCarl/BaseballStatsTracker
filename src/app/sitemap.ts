@@ -86,6 +86,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/learn/iscore-vs-baseball-stats-tracker`,
+      lastModified: new Date("2026-11-27"),
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/learn/gamechanger-vs-baseball-stats-tracker`,
       lastModified: new Date("2026-07-06"),
       changeFrequency: "monthly",

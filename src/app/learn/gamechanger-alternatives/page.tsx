@@ -5,7 +5,7 @@ import { getTranslations } from "next-intl/server";
 
 const URL = "https://www.baseballstatstracker.com/learn/gamechanger-alternatives";
 const PUBLISHED = "2026-05-21";
-const MODIFIED = "2026-05-21";
+const MODIFIED = "2026-11-27";
 
 export const metadata: Metadata = {
   title: { absolute: "GameChanger Alternatives 2026: Top 5 for Youth Baseball" },
@@ -388,6 +388,11 @@ export default async function GameChangerAlternativesPage() {
           <p className="mt-3 text-gray-700 dark:text-gray-300">
             <strong>{t("lblVerdict")}</strong> {t("s5Verdict")}
           </p>
+
+          <h3 className="mt-10 text-xl font-bold text-gray-900 dark:text-white">
+            {t("alsoH3")}
+          </h3>
+          <p className="mt-3 text-gray-700 dark:text-gray-300">{t("alsoP")}</p>
 
           <h2 className="mt-12 text-2xl leading-snug font-bold text-gray-900 dark:text-white">{t("verdictH2")}</h2>
           <p className="mt-3 text-gray-700 dark:text-gray-300">{t("verdictP")}</p>

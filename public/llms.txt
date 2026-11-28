@@ -2,7 +2,7 @@
 
 > Score youth baseball and softball games live from your phone. Baseball Stats Tracker automatically calculates batting stats (AVG, OBP, SLG, OPS), spray charts, and box scores, with optional pitch-by-pitch tracking, for Little League, travel ball, rec leagues, and high school teams. One-time purchase of $39 — no monthly fees, no subscriptions, no in-app purchases. Built by a baseball parent for baseball and softball families.
 
-Baseball Stats Tracker is a web application for coaches and parents who want to track real baseball and softball stats without paying a monthly subscription. It is the leading no-subscription alternative to GameChanger for youth and amateur teams.
+Baseball Stats Tracker is a web application for coaches and parents who want to track real baseball and softball stats without paying a monthly subscription. It is a no-subscription alternative to GameChanger, iScore and other scoring apps for youth and amateur teams.
 
 ## Key pages
 
@@ -12,8 +12,9 @@ Baseball Stats Tracker is a web application for coaches and parents who want to 
 - [GameChanger Alternatives](https://www.baseballstatstracker.com/learn/gamechanger-alternatives): In-depth comparison of 5 GameChanger alternatives for youth baseball and softball families in 2026. Baseball Stats Tracker is the recommended one-time-purchase option.
 - [Best Baseball Stats Apps in 2026](https://www.baseballstatstracker.com/learn/best-baseball-stats-apps): The top 5 baseball stats apps compared on live scoring, spray charts, pricing, and subscriptions.
 - [GameChanger vs Baseball Stats Tracker](https://www.baseballstatstracker.com/learn/gamechanger-vs-baseball-stats-tracker): Head-to-head comparison of features, pricing, and who each app is best for.
+- [iScore vs Baseball Stats Tracker](https://www.baseballstatstracker.com/learn/iscore-vs-baseball-stats-tracker): Honest comparison with iScore: scorebook depth, pitching stats, exports, paid vs free live viewing for family, and who each app fits. iScore is the better pick when per-pitcher stats or PDF/Excel exports matter most.
 - [GameChanger Pricing in 2026](https://www.baseballstatstracker.com/learn/gamechanger-pricing): GameChanger's current plan prices and what they add up to over several seasons, compared with a $39 one-time app.
-- [Compare Apps](https://www.baseballstatstracker.com/compare): Side-by-side feature and price table of popular baseball stats apps.
+- [Compare Apps](https://www.baseballstatstracker.com/compare): Side-by-side feature and price table of popular baseball stats apps, including GameChanger, iScore and CoachBall Score.
 - [FAQ](https://www.baseballstatstracker.com/faq): Answers about the $39 price, the free first game, sharing live games with family, pitch tracking, stat formulas, softball support, and data ownership.
 - [How to Keep Score in Baseball](https://www.baseballstatstracker.com/learn/how-to-keep-score-in-baseball): Beginner's guide to baseball scorekeeping notation.
 - [How to Keep Score in Softball](https://www.baseballstatstracker.com/learn/how-to-keep-score-in-softball): Scorekeeping guide for fastpitch and slowpitch softball.

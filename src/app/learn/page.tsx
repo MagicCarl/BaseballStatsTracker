@@ -42,6 +42,13 @@ const articles = [
     updated: "July 2026",
   },
   {
+    href: "/learn/iscore-vs-baseball-stats-tracker",
+    title: "iScore vs Baseball Stats Tracker: Honest Comparison",
+    description:
+      "Scorebook depth, pitching stats, exports and live family viewing, compared honestly. Where iScore wins and where a $39 browser app does.",
+    updated: "November 2026",
+  },
+  {
     href: "/learn/gamechanger-pricing",
     title: "GameChanger Pricing in 2026: What It Actually Costs",
     description:

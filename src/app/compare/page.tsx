@@ -3,15 +3,17 @@ import Link from "next/link";
 import Footer from "@/components/layout/Footer";
 
 const URL = "https://www.baseballstatstracker.com/compare";
-const MODIFIED = "2026-07-01";
+const MODIFIED = "2026-11-27";
 
 export const metadata: Metadata = {
   title: { absolute: "Baseball Stats App Comparison: GameChanger, iScore & More" },
   description:
-    "GameChanger, iScore, paper scorebooks, spreadsheets and the $39 one-time Baseball Stats Tracker compared: pricing, live scoring, spray charts and sync.",
+    "GameChanger, iScore, CoachBall Score, paper and spreadsheets vs the $39 one-time Baseball Stats Tracker: pricing, live scoring, spray charts, sync.",
   keywords: [
     "baseball stats app comparison",
     "GameChanger vs iScore",
+    "CoachBall Score",
+    "iScore alternative",
     "best baseball scorekeeping app",
     "baseball stats app vs GameChanger",
     "youth baseball stats app comparison",
@@ -67,11 +69,19 @@ const rows: Row[] = [
   },
   {
     app: "iScore",
-    price: "One-time app fee (per platform)",
+    price: "Free download; paid add-ons, paid fan viewing",
     liveScoring: "Yes",
-    sprayCharts: "Limited",
-    liveSync: "Add-on",
-    bestFor: "Scorekeeping purists who want deep manual control",
+    sprayCharts: "Yes",
+    liveSync: "Yes (iScorecast; viewers pay extra)",
+    bestFor: "Scorekeepers who want a traditional scorebook, pitching stats and detailed exports",
+  },
+  {
+    app: "CoachBall Score",
+    price: "Free scoring; team plans $0–$59/mo; fan viewing from $3.99/mo",
+    liveScoring: "Yes (works offline)",
+    sprayCharts: "Not listed",
+    liveSync: "Yes (CoachBall Fan)",
+    bestFor: "Clubs that want scoring plus team management, on Android",
   },
   {
     app: "Paper scorebook",
@@ -105,8 +115,16 @@ const faqs = [
     a: "Yes. Baseball Stats Tracker is a one-time $39 purchase with no monthly fees, no per-team charges, and no feature gates. You keep access across unlimited teams, seasons, and games.",
   },
   {
+    q: "How does Baseball Stats Tracker compare to iScore?",
+    a: "iScore is free to download and is the deeper scorebook: over 500 batting, pitching and fielding stats, pitch type and speed, and exports to Excel, CSV, HTML and PDF. Family members pay extra to follow games live on iScorecast. Baseball Stats Tracker is simpler to score from a phone, runs in any browser, and includes a free live share link for family, for $39 once. It doesn't save per-pitcher stats like ERA yet, so iScore is the better pick if pitching stats matter most.",
+  },
+  {
+    q: "What is CoachBall Score?",
+    a: "CoachBall Score is the scoring app from CoachBall, a baseball and softball team-management platform. Scoring on your device is free, it works offline, and it tracks pitching stats like ERA and pitch counts. Fans follow games on a paid CoachBall Fan plan, and team features come in monthly plans. It's on Android, with iOS listed as coming soon.",
+  },
+  {
     q: "Do these apps work for softball too?",
-    a: "Baseball Stats Tracker works identically for baseball and softball at every level — Little League, travel ball, rec, high school, and college. GameChanger and iScore also support softball. Paper and spreadsheets work for any sport but require manual entry.",
+    a: "Baseball Stats Tracker works identically for baseball and softball at every level — Little League, travel ball, rec, high school, and college. GameChanger, iScore and CoachBall Score also support softball. Paper and spreadsheets work for any sport but require manual entry.",
   },
 ];
 
@@ -222,6 +240,9 @@ export default function ComparePage() {
 
         {/* Verdict */}
         <h2 className="mt-12 text-2xl leading-snug font-bold text-gray-900 dark:text-white">The honest verdict</h2>
+        <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
+          <em>Competitor details come from each company&apos;s own site and app-store listing as of November 2026. Prices change, so check before you decide.</em>
+        </p>
         <p className="mt-3">
           If your league <em>requires</em> a specific app, use what they mandate. But if the
           choice is yours and you mostly want clean stats, spray charts, and a live box score
@@ -265,6 +286,9 @@ export default function ComparePage() {
         <div className="mt-10 flex flex-wrap gap-4 text-sm text-blue-600 dark:text-blue-400">
           <Link href="/learn/gamechanger-vs-baseball-stats-tracker" className="hover:underline">
             → GameChanger vs Baseball Stats Tracker
+          </Link>
+          <Link href="/learn/iscore-vs-baseball-stats-tracker" className="hover:underline">
+            → iScore vs Baseball Stats Tracker
           </Link>
           <Link href="/learn/gamechanger-alternatives" className="hover:underline">
             → GameChanger alternatives

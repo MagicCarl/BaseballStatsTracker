@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 
 const URL = "https://www.baseballstatstracker.com/learn/best-baseball-stats-apps";
 const PUBLISHED = "2026-06-29";
-const MODIFIED = "2026-06-29";
+const MODIFIED = "2026-11-27";
 
 export const metadata: Metadata = {
   title: { absolute: "Best Baseball Stats Apps in 2026: Top 5 Compared" },
@@ -55,7 +55,7 @@ const APPS = [
     rank: 3,
     name: "iScore Baseball",
     best: "Best for deep, advanced scorekeeping",
-    price: "One-time app purchase (+ add-ons)",
+    price: "Free download; paid add-ons",
     live: "Yes",
     spray: "Yes",
     sync: "Yes",
@@ -217,7 +217,7 @@ export default function BestBaseballStatsAppsPage() {
             Best Baseball Stats Apps in 2026
           </h1>
           <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
-            By Carl Andrews · Updated June 2026
+            By Carl Andrews · Updated November 2026
           </p>
 
           <p className="mt-8 text-gray-700 dark:text-gray-300">
@@ -379,18 +379,24 @@ export default function BestBaseballStatsAppsPage() {
           </p>
           <p className="mt-3 font-semibold text-gray-900 dark:text-white">What it does well:</p>
           <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700 dark:text-gray-300">
-            <li>Very deep, granular scorekeeping and stats</li>
-            <li>One-time app purchase model (with some add-ons)</li>
-            <li>Trusted by serious scorekeepers for years</li>
+            <li>Very deep, granular scorekeeping: over 500 batting, pitching and fielding stats</li>
+            <li>Pitch location, type and speed, plus pitching stats like ERA</li>
+            <li>Exports stats and scorebooks to Excel, CSV, HTML and PDF</li>
+            <li>Free to download on iPhone and Android, with paid add-ons</li>
           </ul>
           <p className="mt-3 font-semibold text-gray-900 dark:text-white">The short version:</p>
           <ul className="mt-2 list-disc space-y-1 pl-6 text-gray-700 dark:text-gray-300">
             <li>Steeper learning curve than newer apps</li>
             <li>Interface feels dated compared to modern web apps</li>
+            <li>Family members pay extra to follow games live on iScorecast</li>
           </ul>
           <p className="mt-3 text-gray-700 dark:text-gray-300">
             <strong>Verdict:</strong> Great for the dedicated team scorekeeper who
-            wants maximum depth and does not mind the learning curve.
+            wants maximum depth and does not mind the learning curve. See our{" "}
+            <Link href="/learn/iscore-vs-baseball-stats-tracker" className="text-blue-600 underline underline-offset-2 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
+              iScore vs Baseball Stats Tracker comparison
+            </Link>
+            .
           </p>
 
           <h2 className="mt-12 text-2xl leading-snug font-bold text-gray-900 dark:text-white">
@@ -436,6 +442,19 @@ export default function BestBaseballStatsAppsPage() {
           <p className="mt-3 text-gray-700 dark:text-gray-300">
             <strong>Verdict:</strong> Fine to start, but most families upgrade to an
             app once they want shareable, automatic stats.
+          </p>
+
+          <h2 className="mt-12 text-2xl leading-snug font-bold text-gray-900 dark:text-white">
+            Also worth a look: CoachBall Score
+          </h2>
+          <p className="mt-3 text-gray-700 dark:text-gray-300">
+            CoachBall Score is the scoring app from CoachBall, a baseball and softball
+            team-management platform. Scoring on your device is free and works offline,
+            and it tracks pitching stats like ERA and pitch counts. Parents and fans
+            follow along on a paid CoachBall Fan plan (from $3.99 a month), and team
+            features come in monthly plans. It&apos;s on Android now, with iOS listed as
+            coming soon. A good fit for clubs that want scoring and team management in
+            one place.
           </p>
 
           <h2 className="mt-12 text-2xl leading-snug font-bold text-gray-900 dark:text-white">
@@ -541,6 +560,13 @@ export default function BestBaseballStatsAppsPage() {
               className="text-blue-600 underline underline-offset-2 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
             >
               GameChanger alternatives for youth baseball
+            </Link>
+            {" · "}
+            <Link
+              href="/learn/iscore-vs-baseball-stats-tracker"
+              className="text-blue-600 underline underline-offset-2 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+            >
+              iScore vs Baseball Stats Tracker
             </Link>
             .
           </p>
