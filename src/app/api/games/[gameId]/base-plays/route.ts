@@ -13,6 +13,8 @@ const createBasePlaySchema = z.object({
     .default({}),
   // Runs for a half that wasn't scored batter by batter.
   extraRuns: z.number().int().min(0).max(99).optional(),
+  // Which of our pitchers is on the mound, while the opponent bats.
+  ourPitcherId: z.string().nullish(),
 });
 
 export async function POST(
@@ -42,6 +44,11 @@ export async function POST(
     if (saved) return NextResponse.json(saved, { status: 200 });
   }
 
+  if (body.ourPitcherId) {
+    const pitcher = await prisma.player.findFirst({ where: { id: body.ourPitcherId, teamId: owned.teamId } });
+    if (!pitcher) return NextResponse.json({ error: "Pitcher not found on this team" }, { status: 400 });
+  }
+
   const outcome = await prisma.$transaction(async (tx) => {
     const game = await lockGame(tx, gameId);
     if (game.status === "final") return { error: "This game has ended", status: 409 };
@@ -57,6 +64,7 @@ export async function POST(
       return { error: "Those runner moves don't match who's on base", status: 400 };
     }
 
+    const isOurTeam = weAreBatting(game.isHome, game.isTopOfInning);
     const created = await tx.basePlay.create({
       data: {
         ...(body.id ? { id: body.id } : {}),
@@ -64,7 +72,8 @@ export async function POST(
         sequence: nextSequence(plays),
         inning: game.currentInning,
         isTop: game.isTopOfInning,
-        isOurTeam: weAreBatting(game.isHome, game.isTopOfInning),
+        isOurTeam,
+        ourPitcherId: isOurTeam ? null : body.ourPitcherId || null,
         type: body.type,
         runnerMoves: moves,
         extraOuts: isEndHalf ? 3 - state.outsInCurrentInning : 0,

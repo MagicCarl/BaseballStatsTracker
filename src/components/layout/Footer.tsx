@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 const guides = [
   { href: "/baseball-scorekeeping-app", label: "Baseball Scorekeeping App" },
   { href: "/live-baseball-scoring-app", label: "Live Baseball Scoring App" },
+  { href: "/pitch-count-tracker", label: "Pitch Count Tracker" },
   { href: "/learn/gamechanger-vs-baseball-stats-tracker", label: "GameChanger vs BST" },
   { href: "/learn/iscore-vs-baseball-stats-tracker", label: "iScore vs BST" },
   { href: "/learn/gamechanger-alternatives", label: "GameChanger Alternatives" },

@@ -241,6 +241,13 @@ export interface Replay {
   scored: Set<string>;
   stolenBases: Record<string, number>;
   caughtStealing: Record<string, number>;
+  /** Outs on each play, by play id. */
+  outsByPlay: Record<string, number>;
+  /**
+   * Every run in order. The runner is the at-bat that put them on base, or null
+   * for runs from an at-bat saved before runners were tracked, or an end-of-half total.
+   */
+  runEvents: { playId: string; runner: string | null }[];
 }
 
 /** The score, outs, inning and bases always come from replaying plays in order. */
@@ -257,10 +264,13 @@ export function replayPlays(plays: ReplayPlay[]): Replay {
   const scored = new Set<string>();
   const stolenBases: Record<string, number> = {};
   const caughtStealing: Record<string, number> = {};
+  const outsByPlay: Record<string, number> = {};
+  const runEvents: Replay["runEvents"] = [];
 
   for (const play of [...plays].sort((a, b) => a.sequence - b.sequence)) {
     let runs = play.extraRuns ?? 0;
     let outs = play.extraOuts ?? 0;
+    for (let i = 0; i < runs; i++) runEvents.push({ playId: play.id, runner: null });
 
     if (play.runnerMoves) {
       const next: Bases = { ...bases };
@@ -279,6 +289,7 @@ export function replayPlays(plays: ReplayPlay[]): Replay {
         } else if (to === "home") {
           runs++;
           scored.add(id);
+          runEvents.push({ playId: play.id, runner: id });
           if (play.type === "stolen_base") stolenBases[id] = (stolenBases[id] ?? 0) + 1;
         } else {
           next[to] = id;
@@ -288,11 +299,14 @@ export function replayPlays(plays: ReplayPlay[]): Replay {
       bases = next;
     } else if (play.kind === "at_bat") {
       // The old version only saved RBI, including during the switch to this one.
-      runs += Math.max(play.runsScored ?? 0, play.rbi ?? 0);
+      const legacyRuns = Math.max(play.runsScored ?? 0, play.rbi ?? 0);
+      runs += legacyRuns;
+      for (let i = 0; i < legacyRuns; i++) runEvents.push({ playId: play.id, runner: null });
       outs += getOutsProduced(play.result ?? "");
     }
 
     runsByPlay[play.id] = runs;
+    outsByPlay[play.id] = outs;
     if (play.isOurTeam) state.ourScore += runs;
     else state.opponentScore += runs;
 
@@ -305,7 +319,7 @@ export function replayPlays(plays: ReplayPlay[]): Replay {
     }
   }
 
-  return { state, bases, runsByPlay, scored, stolenBases, caughtStealing };
+  return { state, bases, runsByPlay, scored, stolenBases, caughtStealing, outsByPlay, runEvents };
 }
 
 interface PlayableAtBat {

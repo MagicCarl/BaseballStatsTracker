@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     template: "%s | Baseball Stats Tracker",
   },
   description:
-    "Score youth baseball & softball games live from your phone. Auto batting stats, pitch tracking, spray charts & box scores. $39 one-time — no subscriptions.",
+    "Score youth baseball & softball games live from your phone. Auto batting & pitching stats, spray charts & box scores. $39 one-time — no subscriptions.",
   keywords: [
     "baseball stats app",
     "softball stats app",
@@ -123,7 +123,7 @@ export default async function RootLayout({
                 operatingSystem: "Web",
                 mainEntityOfPage: "https://www.baseballstatstracker.com",
                 description:
-                  "Score youth baseball and softball games live from your phone. Automatic batting stats, pitch tracking, spray charts, and box scores for Little League, travel ball, and high school teams.",
+                  "Score youth baseball and softball games live from your phone. Automatic batting and pitching stats, pitch tracking, spray charts, and box scores for Little League, travel ball, and high school teams.",
                 offers: {
                   "@type": "Offer",
                   price: "39.00",
@@ -134,6 +134,7 @@ export default async function RootLayout({
                 featureList: [
                   "Live game scoring from your phone",
                   "Automatic batting stats (AVG, OBP, SLG, OPS)",
+                  "Pitching stats tracking (IP, ERA, K, BB, pitch count)",
                   "Pitch-by-pitch tracking",
                   "Interactive spray charts",
                   "Professional inning-by-inning box scores",

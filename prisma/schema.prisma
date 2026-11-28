@@ -11,18 +11,18 @@ datasource db {
 // ============ AUTH & USER ============
 
 model User {
-  id          String   @id @default(cuid())
-  firebaseUid String   @unique @map("firebase_uid")
-  email       String   @unique
-  displayName String?  @map("display_name")
-  theme       String   @default("dark")
-  language    String   @default("en") @map("language")
-  isPaid      Boolean  @default(false) @map("is_paid")
-  isAdmin     Boolean  @default(false) @map("is_admin")
-  deletedAt   DateTime? @map("deleted_at")
+  id                 String    @id @default(cuid())
+  firebaseUid        String    @unique @map("firebase_uid")
+  email              String    @unique
+  displayName        String?   @map("display_name")
+  theme              String    @default("dark")
+  language           String    @default("en") @map("language")
+  isPaid             Boolean   @default(false) @map("is_paid")
+  isAdmin            Boolean   @default(false) @map("is_admin")
+  deletedAt          DateTime? @map("deleted_at")
   welcomeEmailSentAt DateTime? @map("welcome_email_sent_at")
-  createdAt   DateTime @default(now()) @map("created_at")
-  updatedAt   DateTime @updatedAt @map("updated_at")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
 
   organizations   Organization[]
   subscription    Subscription?
@@ -119,9 +119,11 @@ model Player {
   createdAt         DateTime @default(now()) @map("created_at")
   updatedAt         DateTime @updatedAt @map("updated_at")
 
-  team                Team                @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  team                Team                 @relation(fields: [teamId], references: [id], onDelete: Cascade)
   lineupEntries       LineupEntry[]
-  atBats              AtBat[]
+  atBats              AtBat[]              @relation("AtBatBatter")
+  pitchedAtBats       AtBat[]              @relation("AtBatPitcher")
+  pitchedBasePlays    BasePlay[]
   pitchingAppearances PitchingAppearance[]
 
   @@map("players")
@@ -150,14 +152,14 @@ model Game {
   createdAt           DateTime @default(now()) @map("created_at")
   updatedAt           DateTime @updatedAt @map("updated_at")
 
-  team             Team                @relation(fields: [teamId], references: [id], onDelete: Cascade)
-  season           Season?             @relation(fields: [seasonId], references: [id], onDelete: SetNull)
-  lineupEntries    LineupEntry[]
-  atBats           AtBat[]
+  team                Team                 @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  season              Season?              @relation(fields: [seasonId], references: [id], onDelete: SetNull)
+  lineupEntries       LineupEntry[]
+  atBats              AtBat[]
   pitchingAppearances PitchingAppearance[]
-  opponentPitchers OpponentPitcher[]
-  opponentBatters  OpponentBatter[]
-  basePlays        BasePlay[]
+  opponentPitchers    OpponentPitcher[]
+  opponentBatters     OpponentBatter[]
+  basePlays           BasePlay[]
 
   @@map("games")
 }
@@ -220,6 +222,8 @@ model AtBat {
   playerId          String?  @map("player_id")
   opponentBatterId  String?  @map("opponent_batter_id")
   opponentPitcherId String?  @map("opponent_pitcher_id")
+  // Our pitcher on the mound while the opponent bats.
+  ourPitcherId      String?  @map("our_pitcher_id")
   inning            Int
   isTop             Boolean  @map("is_top")
   atBatNumberInGame Int      @map("at_bat_number_in_game")
@@ -238,7 +242,8 @@ model AtBat {
   createdAt         DateTime @default(now()) @map("created_at")
 
   game            Game             @relation(fields: [gameId], references: [id], onDelete: Cascade)
-  player          Player?          @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  player          Player?          @relation("AtBatBatter", fields: [playerId], references: [id], onDelete: Cascade)
+  ourPitcher      Player?          @relation("AtBatPitcher", fields: [ourPitcherId], references: [id], onDelete: SetNull)
   opponentBatter  OpponentBatter?  @relation(fields: [opponentBatterId], references: [id], onDelete: SetNull)
   opponentPitcher OpponentPitcher? @relation(fields: [opponentPitcherId], references: [id], onDelete: SetNull)
   pitches         Pitch[]
@@ -250,20 +255,23 @@ model AtBat {
 
 // Something that moved runners without finishing an at-bat: a steal, wild pitch, etc.
 model BasePlay {
-  id          String   @id @default(cuid())
-  gameId      String   @map("game_id")
-  sequence    Int
-  inning      Int
-  isTop       Boolean  @map("is_top")
-  isOurTeam   Boolean  @map("is_our_team")
-  type        String
-  runnerMoves Json     @map("runner_moves")
-  extraOuts   Int      @default(0) @map("extra_outs")
-  extraRuns   Int      @default(0) @map("extra_runs")
-  runsScored  Int      @default(0) @map("runs_scored")
-  createdAt   DateTime @default(now()) @map("created_at")
+  id           String   @id @default(cuid())
+  gameId       String   @map("game_id")
+  sequence     Int
+  inning       Int
+  isTop        Boolean  @map("is_top")
+  isOurTeam    Boolean  @map("is_our_team")
+  type         String
+  runnerMoves  Json     @map("runner_moves")
+  extraOuts    Int      @default(0) @map("extra_outs")
+  extraRuns    Int      @default(0) @map("extra_runs")
+  runsScored   Int      @default(0) @map("runs_scored")
+  // Our pitcher on the mound while the opponent bats.
+  ourPitcherId String?  @map("our_pitcher_id")
+  createdAt    DateTime @default(now()) @map("created_at")
 
-  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  game       Game    @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  ourPitcher Player? @relation(fields: [ourPitcherId], references: [id], onDelete: SetNull)
 
   @@index([gameId])
   @@map("base_plays")
@@ -306,6 +314,7 @@ model PitchingAppearance {
   game   Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
   player Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
 
+  @@unique([gameId, playerId])
   @@map("pitching_appearances")
 }
 

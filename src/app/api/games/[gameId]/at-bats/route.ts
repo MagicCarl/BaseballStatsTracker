@@ -28,6 +28,8 @@ const createAtBatSchema = z
     playerId: z.string().nullish(),
     opponentBatterId: z.string().nullish(),
     opponentPitcherId: z.string().nullish(),
+    // Which of our pitchers is on the mound, for an opponent at-bat.
+    ourPitcherId: z.string().nullish(),
     result: z.enum(ALL_RESULTS),
     runnerMoves: runnerMovesSchema.optional(),
     lineupSpot: z.number().int().min(1).max(100).nullish(),
@@ -110,12 +112,19 @@ export async function POST(
   }
 
   // Batters and pitchers must belong to this game's team.
-  const [player, opponentBatter, opponentPitcher] = await Promise.all([
+  const ourPitcherId = body.playerId ? null : body.ourPitcherId || null;
+  const [player, opponentBatter, opponentPitcher, ourPitcher] = await Promise.all([
     body.playerId ? prisma.player.findFirst({ where: { id: body.playerId, teamId: owned.teamId } }) : null,
     body.opponentBatterId ? prisma.opponentBatter.findFirst({ where: { id: body.opponentBatterId, gameId } }) : null,
     body.opponentPitcherId ? prisma.opponentPitcher.findFirst({ where: { id: body.opponentPitcherId, gameId } }) : null,
+    ourPitcherId ? prisma.player.findFirst({ where: { id: ourPitcherId, teamId: owned.teamId } }) : null,
   ]);
-  if ((body.playerId && !player) || (body.opponentBatterId && !opponentBatter) || (body.opponentPitcherId && !opponentPitcher)) {
+  if (
+    (body.playerId && !player) ||
+    (body.opponentBatterId && !opponentBatter) ||
+    (body.opponentPitcherId && !opponentPitcher) ||
+    (ourPitcherId && !ourPitcher)
+  ) {
     return NextResponse.json({ error: "Batter or pitcher not found in this game" }, { status: 400 });
   }
 
@@ -163,6 +172,7 @@ export async function POST(
           playerId: body.playerId || null,
           opponentBatterId: body.opponentBatterId || null,
           opponentPitcherId: body.opponentPitcherId || null,
+          ourPitcherId,
           inning: game.currentInning,
           isTop: game.isTopOfInning,
           atBatNumberInGame: nextSequence(plays),

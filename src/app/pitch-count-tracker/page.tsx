@@ -48,7 +48,7 @@ const faqs = [
   },
   {
     q: "Does Baseball Stats Tracker add up a pitcher's total pitches?",
-    a: "Not at the moment. It records each pitch and shows the count for each at-bat, but it doesn't total pitches by pitcher, warn you at a limit or work out rest days.",
+    a: "Yes, when you track pitches. Pick who's pitching and the live scoring screen shows that pitcher's running total for the game, and the box score and Season Stats show each pitcher's pitch count. It doesn't warn you at a limit or work out rest days yet, so you still check those against your league's rules.",
   },
   {
     q: "Do softball pitchers have pitch limits?",
@@ -154,22 +154,23 @@ export default function PitchCountTrackerPage() {
       <PageSection title="What Baseball Stats Tracker does today">
         <p>
           We&apos;d rather tell you this up front. Baseball Stats Tracker is a scoring app with
-          pitch-by-pitch tracking, not a dedicated pitch limit tool.
+          pitch counts and pitching stats built in, not a dedicated pitch limit tool.
         </p>
         <p className="font-semibold text-gray-900 dark:text-white">What it does:</p>
         <ul className="list-inside list-disc space-y-2">
           <li>Records each pitch when the other team is batting, with its result and location on a strike zone</li>
           <li>Shows the ball-strike count as you go</li>
-          <li>Shows how many pitches each at-bat took in the game log</li>
+          <li>Keeps a running pitch count for whoever you pick as your pitcher, on the live scoring screen</li>
+          <li>Saves each pitcher&apos;s line in the box score: innings, hits, runs, walks, strikeouts and pitch count</li>
+          <li>Adds them up on Season Stats, with ERA and WHIP</li>
         </ul>
         <p className="font-semibold text-gray-900 dark:text-white">What it doesn&apos;t do yet:</p>
         <ul className="list-inside list-disc space-y-2">
-          <li>Keep a running total for each pitcher</li>
           <li>Warn you when a pitcher nears a limit</li>
           <li>Work out rest days</li>
         </ul>
         <p>
-          If those are what you need at the field, look at a dedicated tool. On the App Store,{" "}
+          If you need limit warnings and rest dates at the field, pair it with a dedicated tool. On the App Store,{" "}
           <a href="https://apps.apple.com/us/app/llbb-tracker/id6743416831" rel="nofollow noopener" target="_blank" className={proseLink}>LLBB Tracker</a>{" "}
           lists Little League limits and rest dates, and{" "}
           <a href="https://apps.apple.com/us/app/id1632819693" rel="nofollow noopener" target="_blank" className={proseLink}>Track-A-Pitch</a>{" "}

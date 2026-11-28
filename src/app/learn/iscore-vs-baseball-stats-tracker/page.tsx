@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 const faqs = [
   {
     q: "Is iScore better than Baseball Stats Tracker?",
-    a: "For a dedicated scorekeeper who wants a traditional scorebook, pitching stats and detailed exports, yes: iScore is deeper. Baseball Stats Tracker is simpler to score from a phone, runs in any browser, and lets family follow live with a free link. Pick iScore for depth and Baseball Stats Tracker for simplicity and free family viewing.",
+    a: "For a dedicated scorekeeper who wants a traditional scorebook, pitch type and speed, and detailed exports, yes: iScore is deeper. Baseball Stats Tracker is simpler to score from a phone, runs in any browser, and lets family follow live with a free link. Pick iScore for depth and Baseball Stats Tracker for simplicity and free family viewing.",
   },
   {
     q: "Is iScore free?",
@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: "Does Baseball Stats Tracker track pitching stats like iScore?",
-    a: "Not yet. Baseball Stats Tracker records each pitch's result and location on a strike zone, with a pitch count for each at-bat, but it doesn't save season stats for your own pitchers such as innings pitched, ERA or total pitches. iScore tracks pitching stats including ERA and win, loss and save. If pitching stats are what you need most, iScore is the better pick today.",
+    a: "Yes. Pick who's pitching while the other team bats, and Baseball Stats Tracker works out each pitcher's innings pitched, hits, runs, earned runs, walks, strikeouts and pitch count from the plays you score, with season ERA and WHIP. iScore goes further: it tracks pitch type and speed, and wins, losses and saves.",
   },
   {
     q: "Can family watch the game live?",
@@ -67,7 +67,7 @@ const rows: [string, string, string][] = [
   ["Live scoring", "Yes, tap each at-bat", "Yes, scorebook-style"],
   ["Family follows live", "Free share link, no account needed", "iScorecast; viewers pay extra"],
   ["Batting stats (AVG, OBP, SLG, OPS)", "Yes, automatic", "Yes, part of 500+ stats"],
-  ["Pitching stats for your pitchers (ERA, IP)", "Not yet", "Yes"],
+  ["Pitching stats (IP, ERA, K, pitch count)", "Yes, worked out from the plays you score", "Yes, plus wins, losses and saves"],
   ["Pitch tracking", "Result and location on a strike zone", "Location, type and speed"],
   ["Spray charts", "Yes, per game and season", "Yes"],
   ["Exports", "Season batting stats to CSV", "Excel, CSV, HTML and PDF"],
@@ -147,7 +147,7 @@ export default function IScoreVsPage() {
         <Section title="Pick iScore if…">
           <ul className="list-inside list-disc space-y-1">
             <li>You&apos;re the team scorekeeper and want a traditional scorebook on a screen.</li>
-            <li>Pitching stats matter most: ERA, wins and saves, and pitch type and speed.</li>
+            <li>You want pitch type and speed, plus wins, losses and saves, on top of pitching stats.</li>
             <li>You need PDF scorebooks or Excel exports to hand to a league or coach.</li>
             <li>You don&apos;t mind learning a deeper app to get all that detail.</li>
           </ul>
@@ -157,13 +157,13 @@ export default function IScoreVsPage() {
           <ul className="list-inside list-disc space-y-1">
             <li>You want to score from the bleachers with one thumb and little to learn.</li>
             <li>You want family to follow live with a free link, no app and no account.</li>
-            <li>You want batting stats, spray charts and box scores worked out for you.</li>
+            <li>You want batting and pitching stats, spray charts and box scores worked out for you.</li>
             <li>You switch between a phone, a tablet and a laptop and want it to work in any browser.</li>
           </ul>
           <p className="mt-3">
-            One honest limit: Baseball Stats Tracker doesn&apos;t save season stats for
-            your own pitchers yet. If that&apos;s the main thing you need, iScore is the
-            better choice today. Otherwise,{" "}
+            Both apps track pitching stats like innings, ERA and pitch count. If you
+            want the deepest possible scorebook, iScore is the better choice. If you want
+            the simplest way to score from the bleachers,{" "}
             <Link href="/signup" className="text-blue-600 underline underline-offset-2 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
               score your first game free
             </Link>{" "}

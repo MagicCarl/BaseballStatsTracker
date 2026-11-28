@@ -98,7 +98,7 @@ const scoringFaqs: Faq[] = [
   },
   {
     q: "Does it track my pitchers' stats?",
-    a: "Not yet. You can record every pitch when the other team is batting, but the app doesn't yet save stats for each of your own pitchers, such as innings pitched, ERA, strikeouts, or total pitches.",
+    a: "Yes. Pick who's pitching while the other team bats, and the app works out each pitcher's line from the plays you score: innings pitched, hits, runs, earned runs, walks, strikeouts, home runs, hit batters, wild pitches, and pitch count when you track pitches. Season totals, ERA, and WHIP are on the Pitching tab of Season Stats. Runs are charged to the pitcher who put the runner on base, so a reliever isn't charged for inherited runners.",
   },
   {
     q: "Can I track the opposing team too?",
@@ -141,7 +141,7 @@ const sharingFaqs: Faq[] = [
 const statsFaqs: Faq[] = [
   {
     q: "What stats does it calculate?",
-    a: "Batting: games, at-bats, hits, doubles, triples, home runs, RBI, walks, strikeouts, stolen bases, AVG, OBP, SLG, and OPS — all calculated automatically from your scoring using standard MLB formulas. Stats for your own pitchers aren't available yet.",
+    a: "Batting: games, at-bats, hits, doubles, triples, home runs, RBI, walks, strikeouts, stolen bases, AVG, OBP, SLG, and OPS — all calculated automatically from your scoring using standard MLB formulas. Pitching: innings pitched, hits, runs, earned runs, walks, strikeouts, home runs, pitch count, ERA, and WHIP for each of your pitchers.",
     more: (
       <>
         Not sure what OPS or OBP actually mean? Our{" "}

@@ -8,7 +8,7 @@ import BuyButton from "@/components/ui/BuyButton";
 export const metadata: Metadata = {
   title: { absolute: "Pricing: $39 One-Time Baseball & Softball Stats App" },
   description:
-    "$39 one time, no monthly fees or subscriptions. Unlimited teams, seasons and games, with live scoring, spray charts, batting stats and pitch tracking.",
+    "$39 one time, no monthly fees or subscriptions. Unlimited teams, seasons and games, with live scoring, spray charts, batting and pitching stats.",
   keywords: [
     "baseball stats app price",
     "cheap baseball stats app",

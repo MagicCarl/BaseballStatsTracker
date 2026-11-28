@@ -6,7 +6,7 @@ import { getTranslations } from "next-intl/server";
 export const metadata: Metadata = {
   title: { absolute: "Youth Baseball & Softball Stats App Features" },
   description:
-    "Live scoring, automatic batting stats (AVG, OBP, SLG, OPS), pitch tracking, spray charts and box scores for Little League, travel and high school teams.",
+    "Live scoring, batting and pitching stats (AVG, OPS, ERA), pitch tracking, spray charts, box scores for Little League, travel and high school teams.",
   keywords: [
     "baseball stats app features",
     "softball stats app features",

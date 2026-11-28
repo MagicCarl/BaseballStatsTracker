@@ -40,7 +40,7 @@ import StrikeZone from "@/components/pitch-chart/StrikeZone";
 
 interface PitchingAppearanceRecord {
   id: string;
-  player?: { firstName: string; lastName: string };
+  playerId: string;
 }
 
 interface GameDetail {
@@ -76,7 +76,22 @@ interface BasePlayRecord {
   extraOuts: number;
   extraRuns: number;
   runsScored: number;
+  ourPitcherId?: string | null;
 }
+
+/** Whoever was on the mound for the opponent's most recent play, and that play's place in the game. */
+function latestOurPitcher(data: GameDetail): { pitcher: string; seq: number } | null {
+  const plays = [
+    ...data.atBats.filter((ab) => !ab.playerId).map((ab) => ({ seq: ab.atBatNumberInGame, pitcher: ab.ourPitcherId })),
+    ...data.basePlays.filter((bp) => !bp.isOurTeam).map((bp) => ({ seq: bp.sequence, pitcher: bp.ourPitcherId })),
+  ].filter((p): p is { seq: number; pitcher: string } => !!p.pitcher);
+  plays.sort((a, b) => b.seq - a.seq);
+  return plays[0] ?? null;
+}
+
+/** Before anyone has pitched, the player listed at P in our lineup is the likely starter. */
+const lineupPitcher = (data: GameDetail) =>
+  data.lineupEntries.find((e) => e.position === "P")?.playerId ?? null;
 
 type ScoringMode = "our_batting" | "opponent_batting";
 
@@ -109,6 +124,7 @@ export default function LiveScoringPage() {
   const [oppResultAuto, setOppResultAuto] = useState(false);
   const [oppHitLocation, setOppHitLocation] = useState<{ x: number; y: number } | null>(null);
   const [selectedOurPitcherId, setSelectedOurPitcherId] = useState<string>("");
+  const [roster, setRoster] = useState<Player[]>([]);
 
   // Pitch tracking state
   const [currentPitches, setCurrentPitches] = useState<{ result: string; locationX: number | null; locationY: number | null }[]>([]);
@@ -155,6 +171,8 @@ export default function LiveScoringPage() {
   // A play saved on any device clears a half-finished form, which would be out of date.
   const lastRunnersKeyRef = useRef<string | null>(null);
   const lastBatterKeyRef = useRef<string | null>(null);
+  // The newest opponent play with a pitcher that this device has followed.
+  const followedPitcherSeqRef = useRef(0);
   const appliedSeqRef = useRef(0);
   const pollStartedRef = useRef(0);
   // A slow poll must not overwrite the newer score from a save that finished first.
@@ -254,6 +272,16 @@ export default function LiveScoringPage() {
         data.atBats.map((ab: AtBatRecord) => ab.runnerMoves),
         data.basePlays.map((bp: BasePlayRecord) => [bp.id, bp.runnerMoves]),
       ]);
+      // A new play saved on any device says who's pitching now, so every device follows a change.
+      // Only a newer play counts: after an undo, the scorer's pick stays instead of jumping back.
+      const pitcherNow = latestOurPitcher(data);
+      if (pitcherNow && pitcherNow.seq > followedPitcherSeqRef.current) {
+        followedPitcherSeqRef.current = pitcherNow.seq;
+        setSelectedOurPitcherId(pitcherNow.pitcher);
+      } else if (!pitcherNow && !selectedOurPitcherIdRef.current) {
+        const starter = lineupPitcher(data);
+        if (starter) setSelectedOurPitcherId(starter);
+      }
       if (lastBatterKeyRef.current !== null && lastBatterKeyRef.current !== batterKey) {
         clearForms();
       } else if (lastRunnersKeyRef.current !== null && lastRunnersKeyRef.current !== runnersKey) {
@@ -286,10 +314,6 @@ export default function LiveScoringPage() {
           )
         );
       }
-      // Set our pitcher if available
-      if (data.pitchingAppearances?.length > 0 && !selectedOurPitcherIdRef.current) {
-        setSelectedOurPitcherId(data.pitchingAppearances[data.pitchingAppearances.length - 1].id);
-      }
     } catch {
       // The next poll tries again
     } finally {
@@ -301,6 +325,28 @@ export default function LiveScoringPage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- loads data on mount; state changes after the request
     fetchGame();
   }, [fetchGame]);
+
+  // The roster, for picking who's pitching. Loaded once; the game poll doesn't need it.
+  const teamId = game?.teamId;
+  useEffect(() => {
+    if (!teamId) return;
+    let cancelled = false;
+    apiFetch(`/api/teams/${teamId}/players`)
+      .then((players: Player[]) => {
+        if (!cancelled) setRoster(players);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [apiFetch, teamId]);
+  const pitcherOptions = roster.filter((p) => p.isActive !== false || p.id === selectedOurPitcherId);
+  // Running total for the pitcher on the mound, including pitches in the at-bat being entered.
+  const ourPitcherPitches = selectedOurPitcherId
+    ? (game?.atBats ?? [])
+        .filter((ab) => ab.ourPitcherId === selectedOurPitcherId)
+        .reduce((n, ab) => n + (ab.pitches?.length ?? 0), 0) + currentPitches.length
+    : 0;
 
   const gameStatus = game?.status;
 
@@ -390,6 +436,7 @@ export default function LiveScoringPage() {
         body: JSON.stringify({
           id: playIdRef.current,
           opponentBatterId: currentOppBatter.id,
+          ourPitcherId: selectedOurPitcherId || null,
           result: oppSelectedResult,
           runnerMoves: oppMoves,
           rbi: oppRbiOverride ?? defaultRbi(oppSelectedResult, oppMoves),
@@ -423,6 +470,7 @@ export default function LiveScoringPage() {
           id: playIdRef.current,
           type: runnerPlay.type,
           runnerMoves: withoutNoOps(runnerPlay.moves, bases),
+          ourPitcherId: selectedOurPitcherId || null,
         }),
       });
       setRunnerPlay(null);
@@ -441,7 +489,12 @@ export default function LiveScoringPage() {
     try {
       await apiFetch(`/api/games/${gameId}/base-plays`, {
         method: "POST",
-        body: JSON.stringify({ id: playIdRef.current, type: "end_half", extraRuns: endHalfRuns }),
+        body: JSON.stringify({
+          id: playIdRef.current,
+          type: "end_half",
+          extraRuns: endHalfRuns,
+          ourPitcherId: selectedOurPitcherId || null,
+        }),
       });
       setShowEndHalf(false);
       setEndHalfRuns(0);
@@ -1094,22 +1147,40 @@ export default function LiveScoringPage() {
                     </div>
 
                     {/* Our Pitcher */}
-                    {game.pitchingAppearances && game.pitchingAppearances.length > 0 && (
-                      <div className="mb-4 flex items-center gap-2">
-                        <span className="text-xs text-gray-500">{t("ourPitcher")}</span>
+                    <div
+                      className={`mb-4 rounded-lg border p-3 ${
+                        selectedOurPitcherId
+                          ? "border-gray-200 dark:border-gray-700"
+                          : "border-amber-300 bg-amber-50 dark:border-amber-700 dark:bg-amber-950/40"
+                      }`}
+                    >
+                      <label className="flex flex-wrap items-center gap-2">
+                        <span className="text-xs font-semibold text-gray-500 uppercase">{t("ourPitcher")}</span>
                         <select
                           value={selectedOurPitcherId}
                           onChange={(e) => setSelectedOurPitcherId(e.target.value)}
-                          className="rounded border border-gray-300 bg-white px-2 py-1 text-sm dark:border-gray-600 dark:bg-gray-800"
+                          className="min-h-11 flex-1 rounded border border-gray-300 bg-white px-2 py-1 text-base dark:border-gray-600 dark:bg-gray-800"
                         >
-                          {game.pitchingAppearances.map((pa) => (
-                            <option key={pa.id} value={pa.id}>
-                              {pa.player ? `${pa.player.firstName} ${pa.player.lastName}` : t("unknown")}
+                          <option value="">{t("whoIsPitching")}</option>
+                          {pitcherOptions.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.jerseyNumber != null ? `#${p.jerseyNumber} ` : ""}
+                              {p.firstName} {p.lastName}
                             </option>
                           ))}
                         </select>
-                      </div>
-                    )}
+                      </label>
+                      {currentPitches.length > 0 && selectedOurPitcherId && (
+                        <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">{t("pitcherChangeMidAtBat")}</p>
+                      )}
+                      {selectedOurPitcherId ? (
+                        <p className="mt-2 text-sm text-gray-600 dark:text-gray-300" aria-live="polite">
+                          {t("pitchesThisGame", { count: ourPitcherPitches })}
+                        </p>
+                      ) : (
+                        <p className="mt-2 text-xs text-amber-800 dark:text-amber-300">{t("pickPitcherHint")}</p>
+                      )}
+                    </div>
 
                     {/* Pitch Tracking */}
                     <div className="mb-4 rounded-lg border border-gray-200 p-3 dark:border-gray-700">

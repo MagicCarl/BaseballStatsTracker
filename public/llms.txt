@@ -1,6 +1,6 @@
 # Baseball Stats Tracker
 
-> Score youth baseball and softball games live from your phone. Baseball Stats Tracker automatically calculates batting stats (AVG, OBP, SLG, OPS), spray charts, and box scores, with optional pitch-by-pitch tracking, for Little League, travel ball, rec leagues, and high school teams. One-time purchase of $39 — no monthly fees, no subscriptions, no in-app purchases. Built by a baseball parent for baseball and softball families.
+> Score youth baseball and softball games live from your phone. Baseball Stats Tracker automatically calculates batting stats (AVG, OBP, SLG, OPS), pitching stats (IP, ERA, K, BB, pitch count), spray charts, and box scores, with optional pitch-by-pitch tracking, for Little League, travel ball, rec leagues, and high school teams. One-time purchase of $39 — no monthly fees, no subscriptions, no in-app purchases. Built by a baseball parent for baseball and softball families.
 
 Baseball Stats Tracker is a web application for coaches and parents who want to track real baseball and softball stats without paying a monthly subscription. It is a no-subscription alternative to GameChanger, iScore and other scoring apps for youth and amateur teams.
 
@@ -12,7 +12,7 @@ Baseball Stats Tracker is a web application for coaches and parents who want to 
 - [GameChanger Alternatives](https://www.baseballstatstracker.com/learn/gamechanger-alternatives): In-depth comparison of 5 GameChanger alternatives for youth baseball and softball families in 2026. Baseball Stats Tracker is the recommended one-time-purchase option.
 - [Best Baseball Stats Apps in 2026](https://www.baseballstatstracker.com/learn/best-baseball-stats-apps): The top 5 baseball stats apps compared on live scoring, spray charts, pricing, and subscriptions.
 - [GameChanger vs Baseball Stats Tracker](https://www.baseballstatstracker.com/learn/gamechanger-vs-baseball-stats-tracker): Head-to-head comparison of features, pricing, and who each app is best for.
-- [iScore vs Baseball Stats Tracker](https://www.baseballstatstracker.com/learn/iscore-vs-baseball-stats-tracker): Honest comparison with iScore: scorebook depth, pitching stats, exports, paid vs free live viewing for family, and who each app fits. iScore is the better pick when per-pitcher stats or PDF/Excel exports matter most.
+- [iScore vs Baseball Stats Tracker](https://www.baseballstatstracker.com/learn/iscore-vs-baseball-stats-tracker): Honest comparison with iScore: scorebook depth, pitching stats, exports, paid vs free live viewing for family, and who each app fits. iScore is the better pick when PDF/Excel exports, pitch type and speed, or the deepest scorebook matter most.
 - [GameChanger Pricing in 2026](https://www.baseballstatstracker.com/learn/gamechanger-pricing): GameChanger's current plan prices and what they add up to over several seasons, compared with a $39 one-time app.
 - [Compare Apps](https://www.baseballstatstracker.com/compare): Side-by-side feature and price table of popular baseball stats apps, including GameChanger, iScore and CoachBall Score.
 - [FAQ](https://www.baseballstatstracker.com/faq): Answers about the $39 price, the free first game, sharing live games with family, pitch tracking, stat formulas, softball support, and data ownership.
@@ -23,6 +23,7 @@ Baseball Stats Tracker is a web application for coaches and parents who want to 
 - [Free Printable Baseball Scorecard](https://www.baseballstatstracker.com/free-baseball-scorecard): Free downloadable PDF scorecard.
 - [Baseball Scorekeeping App](https://www.baseballstatstracker.com/baseball-scorekeeping-app): How scoring a game on your phone works, what you get from each game, and how it compares with a paper scorebook.
 - [Live Baseball Scoring App](https://www.baseballstatstracker.com/live-baseball-scoring-app): Live scoring from a phone, plus a share link family can follow with no account.
+- [Pitch Count Tracker](https://www.baseballstatstracker.com/pitch-count-tracker): Little League pitch limits by age and required rest days, how to keep an accurate count, and how the app keeps a running pitch count for each pitcher (it doesn't warn at limits or work out rest days).
 
 ## Product details
 
@@ -34,7 +35,8 @@ Baseball Stats Tracker is a web application for coaches and parents who want to 
 - **Sports**: Baseball and softball, all levels — Little League, travel ball, recreational leagues, high school, college.
 - **Live scoring**: Score every at-bat in real time from the bleachers. Results sync across devices every 3 seconds.
 - **Batting stats calculated automatically**: AVG, OBP, SLG, OPS, RBI, stolen bases, strikeouts, walks, doubles, triples, home runs, and more.
-- **Pitch tracking**: Optional. Record each pitch's result and location on a strike zone when the opposing team bats, with a pitch count for each at-bat. The app doesn't yet save stats for individual pitchers on your own team, such as IP, ERA, strikeouts, or total pitches.
+- **Pitching stats**: Pick who's pitching while the other team bats, and the app works out each of your pitchers' lines from the plays you score: innings pitched, hits, runs, earned runs, walks, strikeouts, home runs, hit batters, wild pitches, and pitch count (when pitches are tracked). Season totals with ERA and WHIP. Runs are charged to the pitcher who put the runner on base.
+- **Pitch tracking**: Optional. Record each pitch's result and location on a strike zone when the opposing team bats, with a pitch count for each at-bat and each pitcher.
 - **Spray charts**: Visual hit-location charts per player. Tapping the diamond during live scoring records each ball in play. Color-coded by hit type: singles (green), doubles (blue), triples (orange), home runs (red), outs (gray).
 - **Box scores**: Professional inning-by-inning box scores generated automatically after each game.
 - **Real-time sync**: Multiple devices can follow the same game live. Parents and coaches see live updates without refreshing.

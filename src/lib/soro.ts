@@ -120,14 +120,8 @@ export function sanitizeArticleHtml(html: string): string {
  * Soro's copy says the app does things it doesn't, and the articles can only be
  * edited in Soro, so swap those phrases when rendering. Unmatched phrases do nothing.
  */
-const ARTICLE_CORRECTIONS: [string, string][] = [
-  [
-    "live scoring from the bleachers, automatic pitching stats, and a",
-    "live scoring from the bleachers, pitch-by-pitch tracking (but not yet stats for each pitcher), and a",
-  ],
-  ["track every at-bat and pitching event", "track every at-bat and pitch"],
-  ["track hitting and pitching events in real time", "track at-bats and pitches in real time"],
-];
+// Empty since pitching stats shipped on 2026-11-27, which made the earlier corrections untrue.
+const ARTICLE_CORRECTIONS: [string, string][] = [];
 
 function correctArticleClaims(html: string): string {
   return ARTICLE_CORRECTIONS.reduce((body, [from, to]) => body.replaceAll(from, to), html);

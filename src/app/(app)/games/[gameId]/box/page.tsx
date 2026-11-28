@@ -180,6 +180,44 @@ export default function BoxScorePage() {
         </div>
       </Card>
 
+      {game.pitchingAppearances?.length > 0 && (
+        <Card>
+          <h3 className="mb-3 text-sm font-semibold uppercase text-gray-500">{t("pitching")}</h3>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 text-left dark:border-gray-700">
+                  <th className="px-2 py-1 font-medium">{t("player")}</th>
+                  {["IP", "H", "R", "ER", "BB", "K", "HR", "HBP", "WP", "PC"].map((h) => (
+                    <th key={h} className="px-2 py-1 text-center font-medium">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+                {game.pitchingAppearances.map((pa: any) => (
+                  <tr key={pa.id} className="border-b border-gray-100 dark:border-gray-800">
+                    <td className="px-2 py-1 font-medium">
+                      {pa.player ? `${pa.player.firstName} ${pa.player.lastName}` : t("unknown")}
+                    </td>
+                    <td className="px-2 py-1 text-center">{`${Math.floor(pa.outsRecorded / 3)}.${pa.outsRecorded % 3}`}</td>
+                    <td className="px-2 py-1 text-center">{pa.hitsAllowed}</td>
+                    <td className="px-2 py-1 text-center">{pa.runsAllowed}</td>
+                    <td className="px-2 py-1 text-center">{pa.earnedRuns}</td>
+                    <td className="px-2 py-1 text-center">{pa.walks}</td>
+                    <td className="px-2 py-1 text-center">{pa.strikeouts}</td>
+                    <td className="px-2 py-1 text-center">{pa.homeRunsAllowed}</td>
+                    <td className="px-2 py-1 text-center">{pa.hitBatters}</td>
+                    <td className="px-2 py-1 text-center">{pa.wildPitches}</td>
+                    <td className="px-2 py-1 text-center">{pa.pitchesThrown ?? "-"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
+
       {/* Play-by-play */}
       <Card>
         <h3 className="mb-3 text-sm font-semibold uppercase text-gray-500">

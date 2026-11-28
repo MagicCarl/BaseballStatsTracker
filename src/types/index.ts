@@ -59,6 +59,7 @@ export interface AtBatRecord {
   playerId: string | null;
   opponentBatterId: string | null;
   opponentPitcherId: string | null;
+  ourPitcherId?: string | null;
   inning: number;
   isTop: boolean;
   atBatNumberInGame: number;

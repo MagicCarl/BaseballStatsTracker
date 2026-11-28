@@ -108,7 +108,7 @@ const faqs = [
   },
   {
     q: "How does Baseball Stats Tracker compare to GameChanger?",
-    a: "GameChanger is powerful and popular, especially for leagues that want video and team-wide adoption, but its full stats features are billed on a recurring plan. Baseball Stats Tracker covers live scoring, batting stats, pitch tracking, spray charts, box scores, and multi-device sync for a single $39 payment with no subscription.",
+    a: "GameChanger is powerful and popular, especially for leagues that want video and team-wide adoption, but its full stats features are billed on a recurring plan. Baseball Stats Tracker covers live scoring, batting and pitching stats, pitch tracking, spray charts, box scores, and multi-device sync for a single $39 payment with no subscription.",
   },
   {
     q: "Is there a baseball stats app with no monthly subscription?",
@@ -116,7 +116,7 @@ const faqs = [
   },
   {
     q: "How does Baseball Stats Tracker compare to iScore?",
-    a: "iScore is free to download and is the deeper scorebook: over 500 batting, pitching and fielding stats, pitch type and speed, and exports to Excel, CSV, HTML and PDF. Family members pay extra to follow games live on iScorecast. Baseball Stats Tracker is simpler to score from a phone, runs in any browser, and includes a free live share link for family, for $39 once. It doesn't save per-pitcher stats like ERA yet, so iScore is the better pick if pitching stats matter most.",
+    a: "iScore is free to download and is the deeper scorebook: over 500 batting, pitching and fielding stats, pitch type and speed, and exports to Excel, CSV, HTML and PDF. Family members pay extra to follow games live on iScorecast. Baseball Stats Tracker is simpler to score from a phone, runs in any browser, and includes a free live share link for family, for $39 once. Both track pitching stats like ERA; iScore goes further with pitch type and speed.",
   },
   {
     q: "What is CoachBall Score?",
