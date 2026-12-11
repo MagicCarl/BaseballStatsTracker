@@ -13,6 +13,7 @@ import Input from "@/components/ui/Input";
 import Modal from "@/components/ui/Modal";
 import Spinner from "@/components/ui/Spinner";
 import BuyButton from "@/components/ui/BuyButton";
+import { trackGaEvent } from "@/lib/ga";
 import { LEVELS, suggestedInnings } from "@/lib/constants";
 import TeamSettingsFields, { TeamSettingsValues } from "@/components/teams/TeamSettingsFields";
 
@@ -40,9 +41,18 @@ export default function DashboardPage() {
   const [purchaseSuccess, setPurchaseSuccess] = useState(false);
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("purchase") === "success") {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("purchase") === "success") {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL can only be read in the browser
       setPurchaseSuccess(true);
+      const sessionId = params.get("session_id");
+      trackGaEvent("purchase", {
+        currency: "USD",
+        value: 39,
+        // GA drops repeats of the same transaction_id, so a reload doesn't double-count.
+        ...(sessionId ? { transaction_id: sessionId } : {}),
+        items: [{ item_id: "lifetime-access", item_name: "Baseball Stats Tracker", price: 39, quantity: 1 }],
+      });
     }
   }, []);
 

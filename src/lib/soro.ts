@@ -1,11 +1,9 @@
 /**
  * Soro blog data access.
  *
- * Soro publishes the blog as a client-side embed script, not a JSON API. The
- * article list only exists as a `var SORO_ARTICLES = [...]` literal inside that
- * script, so we parse it out server-side; article bodies do have a real JSON
- * endpoint. Fetching both here lets /blog render real, crawlable pages instead
- * of relying on Google to execute the widget.
+ * Soro publishes the blog as a client-side embed script. Its article list and
+ * article bodies are also served as JSON, which we fetch server-side so /blog
+ * renders real, crawlable pages instead of relying on Google to run the widget.
  *
  * Every function fails soft (empty list / null) so a Soro outage degrades the
  * blog rather than breaking the build or the homepage.
@@ -33,70 +31,60 @@ export type SoroArticle = {
   image: string | null;
 };
 
+/** Soro's paging should never get near this; it stops a bad totalPages looping. */
+const MAX_PAGES = 20;
+
+type SoroArticlesPage = { page?: number; totalPages?: number; articles?: unknown };
+
 /**
- * Pull the SORO_ARTICLES array literal out of the embed script.
+ * Every article, read from Soro's paged JSON list (the same endpoint the embed
+ * widget uses). Throws when Soro can't be read.
  *
- * Scans for the matching bracket rather than regex-ing to the first `]` so that
- * a `]` inside a title or excerpt can't truncate the list.
+ * This replaced parsing a `SORO_ARTICLES` literal out of the embed script: Soro
+ * removed that literal in late 2026, which silently emptied the blog and made
+ * every /blog/<slug> page a 404.
  */
-function extractArticlesLiteral(js: string): string | null {
-  const markerIndex = js.indexOf("SORO_ARTICLES");
-  if (markerIndex === -1) return null;
+async function loadSoroArticles(): Promise<SoroArticle[]> {
+  const articles: SoroArticle[] = [];
+  let totalPages = 1;
 
-  const start = js.indexOf("[", markerIndex);
-  if (start === -1) return null;
-
-  let depth = 0;
-  let inString = false;
-  let escaped = false;
-
-  for (let i = start; i < js.length; i++) {
-    const char = js[i];
-
-    if (escaped) {
-      escaped = false;
-      continue;
-    }
-    if (inString) {
-      if (char === "\\") escaped = true;
-      else if (char === '"') inString = false;
-      continue;
-    }
-
-    if (char === '"') inString = true;
-    else if (char === "[") depth++;
-    else if (char === "]") {
-      depth--;
-      if (depth === 0) return js.slice(start, i + 1);
-    }
-  }
-
-  return null;
-}
-
-export async function getSoroArticles(): Promise<SoroArticle[]> {
-  try {
-    const res = await fetch(SORO_EMBED_SRC, {
+  for (let page = 1; page <= totalPages && page <= MAX_PAGES; page++) {
+    const res = await fetch(`${SORO_EMBED_SRC}/articles?page=${page}`, {
       next: { revalidate: REVALIDATE_SECONDS },
     });
-    if (!res.ok) return [];
+    if (!res.ok) throw new Error(`soro: article list page ${page} returned HTTP ${res.status}`);
 
-    const literal = extractArticlesLiteral(await res.text());
-    if (!literal) return [];
+    const data = (await res.json()) as SoroArticlesPage;
+    if (!Array.isArray(data?.articles)) {
+      // The last outage was exactly this: Soro changed its format and nothing
+      // said so. Now it shows up as an error in the Vercel logs.
+      throw new Error(`soro: article list page ${page} has no articles array; did Soro change its API?`);
+    }
 
-    const parsed: unknown = JSON.parse(literal);
-    if (!Array.isArray(parsed)) return [];
+    articles.push(...(data.articles as SoroArticle[]));
+    totalPages = typeof data.totalPages === "number" ? data.totalPages : 1;
+  }
 
-    return (parsed as SoroArticle[]).filter(
-      (article) => article?.slug && article?.title && article?.id,
-    );
-  } catch {
+  return articles.filter((article) => article?.slug && article?.title && article?.id);
+}
+
+/** For the blog index, sitemap and build: an outage means an empty list, logged. */
+export async function getSoroArticles(): Promise<SoroArticle[]> {
+  try {
+    return await loadSoroArticles();
+  } catch (err) {
+    console.error("soro: could not load the article list", err);
     return [];
   }
 }
 
+/**
+ * One article, or null if Soro doesn't have it. Throws when Soro can't be read,
+ * so an outage isn't mistaken for a deleted article: Next.js keeps serving the
+ * last good copy of the page instead of caching a 404 for an hour.
+ */
 export async function getSoroArticle(slug: string): Promise<SoroArticle | null> {
-  const articles = await getSoroArticles();
+  const articles = await loadSoroArticles();
   return articles.find((article) => article.slug === slug) ?? null;
 }
 

@@ -54,7 +54,8 @@ export async function POST(req: NextRequest) {
     // Also stamp the PaymentIntent so refund webhooks (charge.refunded) can
     // map back to this user and revoke access.
     payment_intent_data: { metadata: { userId: user.id } },
-    success_url: `${origin}/dashboard?purchase=success`,
+    // Stripe fills in the session id; GA uses it to count each purchase once.
+    success_url: `${origin}/dashboard?purchase=success&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing?purchase=cancelled`,
   });
 

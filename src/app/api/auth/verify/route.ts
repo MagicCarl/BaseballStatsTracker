@@ -38,6 +38,7 @@ export async function POST(req: NextRequest) {
           ? "A name is required on your account"
           : "Please verify your email address before signing in";
 
+    let created = false;
     let user = await prisma.user.findUnique({
       where: { firebaseUid: decoded.uid },
     });
@@ -56,6 +57,7 @@ export async function POST(req: NextRequest) {
           displayName: decoded.name,
         },
       });
+      created = true;
       trackServerEvent("SIGNUP", user.id);
     } else {
       // Existing account: keep email/name fresh without clobbering a name.
@@ -87,6 +89,9 @@ export async function POST(req: NextRequest) {
         isAdmin: user.isAdmin,
         language: user.language,
       },
+      // Lets the browser send GA's sign_up event exactly once per account.
+      created,
+      signUpMethod: decoded.firebase?.sign_in_provider === "google.com" ? "google" : "email",
     });
 
     response.cookies.set("NEXT_LOCALE", user.language, {

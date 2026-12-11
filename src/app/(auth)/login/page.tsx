@@ -18,6 +18,7 @@ import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import Modal from "@/components/ui/Modal";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import { trackSignUpIfNew } from "@/lib/ga";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -58,6 +59,7 @@ export default function LoginPage() {
         headers: { Authorization: `Bearer ${idToken}` },
       });
       if (res.ok) {
+        trackSignUpIfNew(await res.json().catch(() => ({})));
         router.push("/dashboard");
         return;
       }

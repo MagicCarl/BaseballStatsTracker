@@ -15,6 +15,7 @@ import {
 } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { auth } from "@/lib/firebase-client";
+import { trackSignUpIfNew } from "@/lib/ga";
 
 interface AppUser {
   isPaid: boolean;
@@ -75,6 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           });
           if (verifyRes.ok) {
             const data = await verifyRes.json();
+            trackSignUpIfNew(data);
             setAppUser({
               isPaid: data.user.isPaid ?? false,
               isAdmin: data.user.isAdmin ?? false,
