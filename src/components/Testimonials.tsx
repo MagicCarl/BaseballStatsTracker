@@ -16,16 +16,6 @@ const testimonials: {
     name: "Aidan Talon",
   },
   {
-    quote:
-      "Baseball Stats Tracker has a clear value proposition, excellent pricing transparency, and good competitive readiness, making it a strong offering for its target audience.",
-    name: "Webelf.ai",
-  },
-  {
-    quote: "Congrats — looks like a solid product",
-    name: "David",
-    role: "KrispiTech",
-  },
-  {
     quote: "Very cool idea!",
     name: "Will Colachis",
   },

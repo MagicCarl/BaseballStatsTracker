@@ -94,7 +94,7 @@ const scoringFaqs: Faq[] = [
   },
   {
     q: "Can it track pitch-by-pitch?",
-    a: "Yes, optionally. When the opposing team is batting, you can record each pitch — called strikes, swinging strikes, fouls, balls, and location — before logging the at-bat result. That builds a pitch-by-pitch record you can review in the game log, with a pitch count for each at-bat.",
+    a: "Yes, optionally. Pitch tracking for your pitchers: while the other team bats, tap where each pitch crossed the strike zone. It isn't used during your own team's at-bats. You can record each pitch — called strikes, swinging strikes, fouls, balls, and location — before logging the at-bat result. That builds a pitch-by-pitch record you can review in the game log, with a pitch count for each at-bat.",
   },
   {
     q: "Does it track my pitchers' stats?",
