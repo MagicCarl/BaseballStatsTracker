@@ -756,6 +756,17 @@ export default function LiveScoringPage() {
     }
   };
 
+  const handleStopSharing = async () => {
+    if (!confirm(t("shareStopConfirm"))) return;
+    try {
+      await apiFetch(`/api/games/${gameId}/share`, { method: "DELETE" });
+      setShareUrl(null);
+      setShowShareModal(false);
+    } catch {
+      // link stays on; the modal is still open so they can retry
+    }
+  };
+
   const handleCopyShareUrl = async () => {
     if (!shareUrl) return;
     try {
@@ -819,6 +830,15 @@ export default function LiveScoringPage() {
           <p className="text-xs text-gray-500 dark:text-gray-400">
             {t("shareNote")}
           </p>
+          {shareUrl && (
+            <button
+              type="button"
+              onClick={handleStopSharing}
+              className="text-xs font-medium text-red-600 underline underline-offset-2 hover:text-red-800 dark:text-red-400 dark:hover:text-red-300"
+            >
+              {t("shareStop")}
+            </button>
+          )}
         </div>
       </Modal>
 

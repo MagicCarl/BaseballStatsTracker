@@ -31,7 +31,7 @@ export default async function PrivacyPolicyPage() {
           {t("subtitle")}
         </p>
         <div className="mt-8 space-y-8 text-gray-700 dark:text-gray-300">
-          {(["collect","use","share","retain","security","kids","contact"] as const).map((key) => (
+          {(["collect","players","use","share","links","delete","security","kids","contact"] as const).map((key) => (
             <div key={key}>
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                 {t(`${key}H2`)}
