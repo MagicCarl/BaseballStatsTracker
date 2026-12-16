@@ -9,18 +9,19 @@ import { NextRequest, NextResponse } from "next/server";
  * in-memory counter is useless — state must live in a shared store. Upstash is
  * a serverless-friendly Redis accessed over HTTP.
  *
- * Configure via env vars (set automatically by the Vercel Upstash integration):
- *   - UPSTASH_REDIS_REST_URL
- *   - UPSTASH_REDIS_REST_TOKEN
+ * Configure via env vars — either pair works (Redis.fromEnv() reads both):
+ *   - UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN (Upstash console)
+ *   - KV_REST_API_URL / KV_REST_API_TOKEN (Vercel Marketplace Upstash integration)
  *
  * If those are absent (e.g. local dev without Upstash), rate limiting is
  * skipped (fail-open) so development isn't blocked. In production you should
  * always have them set.
  */
-const redis =
-  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
-    ? Redis.fromEnv()
-    : null;
+const hasUpstashEnv = Boolean(
+  (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL) &&
+    (process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN),
+);
+const redis = hasUpstashEnv ? Redis.fromEnv() : null;
 
 if (!redis && process.env.NODE_ENV === "production") {
   // Surface a loud warning rather than silently shipping with no protection.
