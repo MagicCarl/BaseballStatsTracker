@@ -855,7 +855,7 @@
       "useH2": "How we use your data",
       "useP": "We use your email to identify your account and send account messages such as payment confirmation. We use game data only to show your stats and sync them across your devices. We never use your data or your players' data for advertising, and we never sell or rent it.",
       "shareH2": "Who we share it with",
-      "shareP": "We use the following services to run the app: Firebase (authentication), Supabase (database), Vercel (hosting), Stripe (payments), and Google Analytics (usage analytics). Each service processes only the data necessary to function. We do not share your personal data with any other third parties.",
+      "shareP": "We use the following services to run the app: Firebase (authentication), Supabase (database), Vercel (hosting), Stripe (payments), Resend (account emails), Upstash (rate limiting to block abuse, using IP addresses), and Google Analytics (usage analytics). Each service processes only the data necessary to function. We do not share your personal data with any other third parties.",
       "linksH2": "Share links",
       "linksP": "Your games are private by default. A game is visible outside your account only if you tap Share and send someone the link. Anyone with that link can see the team name, the opponent, player names, the box score, and the play-by-play, but not pitch-by-pitch data or notes. Share pages are hidden from search engines. You can turn a link off at any time from the Share window, and it stops working right away.",
       "deleteH2": "Deleting data",
