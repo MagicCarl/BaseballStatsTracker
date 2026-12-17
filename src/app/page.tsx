@@ -11,6 +11,8 @@ import LazyVideo from "@/components/LazyVideo";
 export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.baseballstatstracker.com",
+    // Markdown copy for AI tools; see src/lib/home-markdown.ts.
+    types: { "text/markdown": "https://www.baseballstatstracker.com/index.md" },
   },
 };
 

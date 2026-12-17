@@ -12,7 +12,13 @@ export function proxy(request: NextRequest) {
   const redirect = blogDeepLinkRedirect(request);
   if (redirect) return redirect;
 
-  const response = localizedHomeRewrite(request) ?? NextResponse.next();
+  const response =
+    markdownHomeRewrite(request) ?? localizedHomeRewrite(request) ?? NextResponse.next();
+
+  // The home page's body depends on Accept (HTML or Markdown), so caches must key on it.
+  if (request.nextUrl.pathname === "/") {
+    response.headers.set("Vary", "Accept");
+  }
 
   // Block indexing of any host that isn't the canonical one (apex, vercel preview URLs)
   const host = request.headers.get("host") ?? "";
@@ -87,6 +93,35 @@ function blogDeepLinkRedirect(request: NextRequest): NextResponse | null {
   url.searchParams.delete("post");
 
   return NextResponse.redirect(url, 308);
+}
+
+/**
+ * AI tools can ask for the home page as Markdown with `Accept: text/markdown`.
+ * Serve them src/app/index.md (built from the same English copy as the page).
+ * Browsers never list text/markdown, so they always get HTML.
+ */
+function markdownHomeRewrite(request: NextRequest): NextResponse | null {
+  if (request.nextUrl.pathname !== "/") return null;
+  if (!prefersMarkdown(request.headers.get("accept") ?? "")) return null;
+
+  const url = request.nextUrl.clone();
+  url.pathname = "/index.md";
+  return NextResponse.rewrite(url);
+}
+
+/** True when the Accept header ranks text/markdown at least as high as text/html. */
+function prefersMarkdown(accept: string): boolean {
+  const q = (type: string) => {
+    for (const part of accept.split(",")) {
+      const [mime, ...params] = part.trim().split(";");
+      if (mime.trim().toLowerCase() !== type) continue;
+      const qParam = params.find((p) => p.trim().startsWith("q="));
+      return qParam ? Number(qParam.trim().slice(2)) || 0 : 1;
+    }
+    return 0;
+  };
+  const markdown = q("text/markdown");
+  return markdown > 0 && markdown >= q("text/html");
 }
 
 /**
